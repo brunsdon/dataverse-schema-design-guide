@@ -56,3 +56,30 @@ Schema design should consider:
 - data ownership
 - lifecycle management
 - integration boundaries
+
+## Example Principle Review
+
+Before introducing a new table, pressure-test it with a short design note:
+
+```yaml
+candidate_table: ims_assetinspection
+business_concept: Inspection performed against a managed asset
+why_not_reuse_existing: Existing maintenance table mixes inspections and repairs
+owner_model: team-owned
+change_expectations:
+	- New inspection result columns likely every quarter
+	- Mobile app integration required
+integration_boundary:
+	- ERP receives summary status only
+```
+
+## Principle Flow
+
+```mermaid
+flowchart LR
+		A[Business Capability] --> B[Business Entity]
+		B --> C[Simple Table Design]
+		C --> D[Ownership Decision]
+		D --> E[Integration Boundary]
+		E --> F[Design That Can Evolve]
+```

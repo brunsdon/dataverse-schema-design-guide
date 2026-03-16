@@ -85,6 +85,47 @@ A good Dataverse schema should aim to be:
 
 ---
 
+## How The Topics Connect
+
+```mermaid
+flowchart TD
+    A[Schema Design Principles] --> B[Table Design]
+    A --> C[Relationship Design]
+    A --> D[Naming Conventions]
+    B --> E[Security Model]
+    C --> E
+    B --> F[Integration Considerations]
+    C --> F
+    B --> G[Performance Considerations]
+    C --> G
+    D --> F
+    E --> H[Anti-Patterns Review]
+    F --> H
+    G --> H
+```
+
+## Example Design Checklist
+
+Use a lightweight checklist like this before implementing a new table:
+
+```yaml
+table: ims_application
+purpose: Track provider applications for onboarding and approval
+ownership: team-owned
+primary_name: ims_name
+external_id: ims_applicationnumber
+key_relationships:
+  - ims_provider -> ims_provider
+  - ims_primarycontact -> contact
+high_risk_fields:
+  - ims_bankaccountnumber
+integration_notes:
+  - Source of truth for status is Dataverse
+  - ERP references records by ims_applicationnumber
+```
+
+---
+
 ## Scope
 
 This guide focuses on:
